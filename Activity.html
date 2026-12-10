@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Portfolio</title>
+  </head>
+
+    <body>
+
+        
+<h2>Login</h2>
+
+<form id="loginForm">
+    <label for="username">Username:</label>
+    <input type="text" id="username" name="username">
+    <br><br>
+
+    <label for="password">Password:</label>
+    <input type="password" id="password" name="password">
+    <br><br>
+
+    <button type="submit" id="loginBtn">Login</button>
+
+    <p id="errorMsg"></p>
+    <p id="attemptsMsg">Attempts left: 3</p>
+    
+</form>
+
+<script>
+    const validUsename = "IT3C";
+    const validPassword ="Umaruchan@20";
+    
+    let attemptsLeft = 3;
+ 
+ document.getElementById("loginForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    let username = document.getElementById("username").value;
+    let password = document.getElementById("password").value;
+    let errorMsg = document.getElementById("errorMsg");
+    let attemptsMsg = document.getElementById("attemptsMsg");
+    let loginBtn = document.getElementById("loginBtn");
+    
+    if (username === validUsename && password === validPassword) {
+    errorMsg.textContent = "Login Successful!";
+    attemptsMsg.textContent="";
+    } else {
+        attemptsLeft--;
+        errorMsg.textContent ="Invalid credential";
+
+        if (attemptsLeft > 0) {
+          attemptsMsg.textContent = "Attempts left: " + attemptsLeft;
+        } else {
+            attemptsMsg.textContent = "Attempts left: 0";
+            errorMsg.textContent = "Invalid credential - Accopunt locked!";
+            loginBtn.disabled = true;
+            document.getElementById("usename").disabled = true;
+            document.getElementById("password").disabled = true;
+
+        
+        }
+    }
+ });
+
+</script>
+
+    </body>
+</html>
